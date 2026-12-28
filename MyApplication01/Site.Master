@@ -1,0 +1,358 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="MyApplication01.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - REKON Construction</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/Content/rekon-public.css?v=1" rel="stylesheet" runat="server" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+
+<body id="top" class="rp-body">
+    <form id="form1" runat="server" enctype="multipart/form-data">
+
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <!-- HEADER -->
+        <header class="rp-topbar">
+            <div>
+                <a href="<%= ResolveUrl("~/Home.aspx") %>" class="rp-brand">
+                    <span class="rp-brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18" />
+                            <path d="M5 21V7l7-4 7 4v14" />
+                            <path d="M9 21v-6h6v6" />
+                            <path d="M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
+                        </svg>
+                    </span>
+                    <span>
+                        <span class="rp-brand-text">REKON<span>.</span></span><br />
+                        <span class="rp-brand-sub">Construction</span>
+                    </span>
+                </a>
+            </div>
+
+            <!-- DESKTOP NAVIGATION -->
+            <div class="rp-nav-center">
+                <nav class="rp-nav" aria-label="Main navigation">
+                    <div class="rp-nav-item">
+                        <a class="rp-nav-link" href="<%= ResolveUrl("~/About.aspx") %>">About</a>
+                    </div>
+
+                    <div class="rp-nav-item">
+                        <a class="rp-nav-link" href="<%= ResolveUrl("~/MarketReach.aspx") %>">Market Reach</a>
+                        <div class="rp-mega">
+                            <div class="rp-mega-col">
+                                <h4>Our Reach</h4>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#global") %>">Global Presence</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#regions") %>">Regional Coverage</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#locations") %>">Our Locations</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Market Segments</h4>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#residential") %>">Residential</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#commercial") %>">Commercial</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#industrial") %>">Industrial</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Our Clients</h4>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#clients") %>">Client Network</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#partners") %>">Business Partners</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#industries") %>">Industries Served</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Market Insights</h4>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#growth") %>">Market Growth</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#opportunities") %>">Opportunities</a>
+                                <a href="<%= ResolveUrl("~/MarketReach.aspx#strategy") %>">Our Strategy</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rp-nav-item">
+                        <a class="rp-nav-link" href="<%= ResolveUrl("~/Services.aspx") %>">Services &amp; Expertise</a>
+                        <div class="rp-mega">
+                            <div class="rp-mega-col">
+                                <h4>Construction</h4>
+                                <a href="<%= ResolveUrl("~/Services.aspx#civil") %>">Civil Construction</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#structural") %>">Structural Works</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#commercial") %>">Commercial Construction</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Engineering</h4>
+                                <a href="<%= ResolveUrl("~/Services.aspx#design") %>">Design &amp; Engineering</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#planning") %>">Project Planning</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#technical") %>">Technical Consulting</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Management</h4>
+                                <a href="<%= ResolveUrl("~/Services.aspx#management") %>">Project Management</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#quality") %>">Quality Control</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#safety") %>">Safety Management</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Specialization</h4>
+                                <a href="<%= ResolveUrl("~/Services.aspx#infrastructure") %>">Infrastructure</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#renovation") %>">Renovation</a>
+                                <a href="<%= ResolveUrl("~/Services.aspx#maintenance") %>">Maintenance</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rp-nav-item">
+                        <a class="rp-nav-link" href="<%= ResolveUrl("~/Projects.aspx") %>">Projects</a>
+                        <div class="rp-mega">
+                            <div class="rp-mega-col">
+                                <h4>Project Types</h4>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#residential") %>">Residential Projects</a>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#commercial") %>">Commercial Projects</a>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#industrial") %>">Industrial Projects</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Portfolio</h4>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#infrastructure") %>">Infrastructure</a>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#institutional") %>">Institutional Projects</a>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#interior") %>">Interior Projects</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Explore</h4>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#gallery") %>">Project Gallery</a>
+                                <a href="<%= ResolveUrl("~/Projects.aspx#highlights") %>">Project Highlights</a>
+                                <a href="<%= ResolveUrl("~/Customer/ArchitectureStore.aspx") %>">Architecture Store</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Partner Portal</h4>
+                                <a href="<%= ResolveUrl("~/Dashboard.aspx") %>">Open Dashboard</a>
+                                <a href="<%= ResolveUrl("~/Agent/Memberships.aspx") %>">Broker Memberships</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#apply") %>">Join Our Team</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rp-nav-item">
+                        <a class="rp-nav-link" href="<%= ResolveUrl("~/Careers.aspx") %>">Careers</a>
+                        <div class="rp-mega">
+                            <div class="rp-mega-col">
+                                <h4>Opportunities</h4>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#openings") %>">Current Openings</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#internships") %>">Internships</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#graduate") %>">Graduate Programs</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Departments</h4>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#engineering") %>">Engineering</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#management") %>">Project Management</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#administration") %>">Administration</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Work With Us</h4>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#culture") %>">Our Culture</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#benefits") %>">Employee Benefits</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#growth") %>">Career Growth</a>
+                            </div>
+                            <div class="rp-mega-col">
+                                <h4>Join REKON</h4>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#apply") %>">Apply Now</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#process") %>">Hiring Process</a>
+                                <a href="<%= ResolveUrl("~/Careers.aspx#contact") %>">Recruitment Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- AUTH BUTTONS + MOBILE MENU TOGGLE -->
+            <div class="rp-top-right">
+                <asp:LinkButton
+                    ID="btnLogin"
+                    runat="server"
+                    CssClass="rp-auth-btn rp-auth-login"
+                    OnClick="BtnLogin_Click"
+                    CausesValidation="false">Login</asp:LinkButton>
+
+                <asp:LinkButton
+                    ID="btnRegister"
+                    runat="server"
+                    CssClass="rp-auth-btn rp-auth-register"
+                    OnClick="BtnRegister_Click"
+                    CausesValidation="false">Register</asp:LinkButton>
+
+                <button type="button" id="rpMenuToggle" class="rp-menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- MOBILE DRAWER -->
+        <div id="rpMobileBackdrop" class="rp-mobile-backdrop"></div>
+        <aside id="rpMobileDrawer" class="rp-mobile-drawer" aria-label="Mobile navigation">
+            <div class="rp-drawer-head">
+                <strong>REKON<span>.</span></strong>
+                <button type="button" id="rpDrawerClose" class="rp-drawer-close" aria-label="Close menu">&times;</button>
+            </div>
+            <nav class="rp-drawer-links">
+                <a href="<%= ResolveUrl("~/Home.aspx") %>">Home</a>
+                <a href="<%= ResolveUrl("~/About.aspx") %>">About REKON</a>
+                <a href="<%= ResolveUrl("~/MarketReach.aspx") %>">Market Reach</a>
+                <a href="<%= ResolveUrl("~/Services.aspx") %>">Services &amp; Expertise</a>
+                <a href="<%= ResolveUrl("~/Projects.aspx") %>">Projects Portfolio</a>
+                <a href="<%= ResolveUrl("~/Customer/ArchitectureStore.aspx") %>">Architecture Store</a>
+                <a href="<%= ResolveUrl("~/Careers.aspx") %>">Careers</a>
+            </nav>
+            <div class="rp-drawer-auth">
+                <a href="<%= ResolveUrl("~/Login.aspx") %>" class="rp-drawer-login">Login</a>
+                <a href="<%= ResolveUrl("~/Register.aspx") %>" class="rp-drawer-reg">Register</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="rp-main-shell">
+            <main class="rp-page-wrap">
+                <div class="rp-container">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </div>
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="rp-footer">
+                <div class="rp-footer-grid">
+                    <div class="rp-footer-col">
+                        <h4>Company</h4>
+                        <a href="<%= ResolveUrl("~/About.aspx") %>">About REKON</a>
+                        <a href="<%= ResolveUrl("~/MarketReach.aspx") %>">Market Reach</a>
+                        <a href="<%= ResolveUrl("~/Services.aspx") %>">Services</a>
+                        <a href="<%= ResolveUrl("~/Projects.aspx") %>">Projects</a>
+                    </div>
+
+                    <div class="rp-footer-col">
+                        <h4>Explore</h4>
+                        <a href="<%= ResolveUrl("~/Careers.aspx") %>">Careers</a>
+                        <a href="<%= ResolveUrl("~/Careers.aspx#openings") %>">Opportunities</a>
+                        <a href="<%= ResolveUrl("~/Customer/ArchitectureStore.aspx") %>">Architecture Store</a>
+                        <a href="<%= ResolveUrl("~/Agent/Memberships.aspx") %>">Broker Memberships</a>
+                    </div>
+
+                    <div class="rp-footer-col">
+                        <h4>Resources</h4>
+                        <a href="<%= ResolveUrl("~/Projects.aspx#gallery") %>">Project Gallery</a>
+                        <a href="<%= ResolveUrl("~/Services.aspx") %>">Our Expertise</a>
+                        <a href="<%= ResolveUrl("~/MarketReach.aspx#locations") %>">Our Locations</a>
+                        <a href="<%= ResolveUrl("~/Profile.aspx") %>">My Profile</a>
+                    </div>
+
+                    <div class="rp-footer-col">
+                        <h4>Business</h4>
+                        <a href="<%= ResolveUrl("~/Services.aspx#civil") %>">Construction Services</a>
+                        <a href="<%= ResolveUrl("~/Projects.aspx#highlights") %>">Project Portfolio</a>
+                        <a href="<%= ResolveUrl("~/MarketReach.aspx#partners") %>">Business Partners</a>
+                        <a href="<%= ResolveUrl("~/Dashboard.aspx") %>">Portal Dashboard</a>
+                    </div>
+
+                    <div class="rp-footer-brand">
+                        <div class="rp-footer-logo">REKON<span>.</span></div>
+                        <div class="rp-footer-tagline">Building Tomorrow</div>
+                        <div class="rp-footer-social">
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9678;</a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rp-footer-bottom">
+                    <div>&copy; <%: DateTime.Now.Year %> REKON Construction. All Rights Reserved.</div>
+                    <div class="rp-footer-legal">
+                        <a href="<%= ResolveUrl("~/About.aspx") %>">Terms of Use</a>
+                        <span>|</span>
+                        <a href="<%= ResolveUrl("~/About.aspx") %>">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="<%= ResolveUrl("~/About.aspx") %>">Cookies Policy</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <a href="#top" id="rpBackToTop" class="rp-back-to-top" aria-label="Back to top">&#8963;</a>
+
+    </form>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+
+    <script type="text/javascript">
+        (function () {
+            var toggle = document.getElementById("rpMenuToggle");
+            var closeBtn = document.getElementById("rpDrawerClose");
+            var drawer = document.getElementById("rpMobileDrawer");
+            var backdrop = document.getElementById("rpMobileBackdrop");
+            var topBtn = document.getElementById("rpBackToTop");
+
+            function setDrawer(open) {
+                if (!drawer || !backdrop || !toggle) return;
+                drawer.classList.toggle("is-open", open);
+                backdrop.classList.toggle("is-open", open);
+                toggle.setAttribute("aria-expanded", open ? "true" : "false");
+                document.body.style.overflow = open ? "hidden" : "";
+            }
+
+            if (toggle) toggle.addEventListener("click", function () { setDrawer(true); });
+            if (closeBtn) closeBtn.addEventListener("click", function () { setDrawer(false); });
+            if (backdrop) backdrop.addEventListener("click", function () { setDrawer(false); });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") setDrawer(false);
+            });
+
+            // Highlight active navigation link automatically
+            var currentPath = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "");
+            var links = document.querySelectorAll(".rp-nav-link, .rp-drawer-links a");
+            for (var i = 0; i < links.length; i++) {
+                var hrefPath = (links[i].pathname || "").toLowerCase().replace(/\/+$/, "");
+                if (hrefPath && currentPath === hrefPath) {
+                    links[i].classList.add("active");
+                }
+            }
+
+            // Show back-to-top button after scrolling past hero
+            window.addEventListener("scroll", function () {
+                if (!topBtn) return;
+                topBtn.classList.toggle("is-visible", window.scrollY > 360);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Auth.master.cs"
+    Inherits="MyApplication01.Auth" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        <asp:ContentPlaceHolder ID="TitleContent" runat="server">
+            REKON Authentication
+       
+        </asp:ContentPlaceHolder>
+    </title>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+    <script src="/Scripts/jquery-3.7.0.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f4f7f8;
+            color: #1e293b;
+        }
+
+        /* MASTER PAGE CONTAINER */
+
+        .auth-master-shell {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* MAIN CONTENT */
+
+        .auth-master-main {
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .auth-master-content {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        /* SHARED FOOTER */
+
+        .master-footer {
+            width: 100%;
+            padding: 14px;
+            text-align: center;
+            background: #003f40;
+            color: #b8d8d4;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .master-footer {
+                padding: 12px 8px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="form1" runat="server" novalidate>
+
+        <div class="auth-master-shell">
+
+            <main class="auth-master-main">
+
+                <div class="auth-master-content">
+
+                    <asp:ContentPlaceHolder
+                        ID="MainContent"
+                        runat="server">
+                    </asp:ContentPlaceHolder>
+
+                </div>
+
+            </main>
+
+            <footer class="master-footer">
+                © <%= DateTime.Now.Year %>
+                REKON Construction.
+                All Rights Reserved.
+
+           
+            </footer>
+
+        </div>
+
+    </form>
+
+</body>
+</html>

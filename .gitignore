@@ -1,0 +1,10 @@
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+MyApplication01/Web.config
+MyApplication01/App_Data/Resumes/
+MyApplication01/Uploads/*
+!MyApplication01/Uploads/Web.config

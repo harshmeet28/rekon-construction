@@ -1,0 +1,273 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Dashboard.Master.cs" Inherits="MyApplication01.DashboardMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: string.IsNullOrWhiteSpace(Page.Title) ? "REKON Dashboard" : Page.Title + " - REKON" %></title>
+    <link href="<%= ResolveUrl("~/Content/rekon-dashboard.css?v=1") %>" rel="stylesheet" />
+    <script src="<%= ResolveUrl("~/Scripts/jquery-3.7.0.js") %>"></script>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server" enctype="multipart/form-data">
+        <!-- GLOBAL CENTERED LOADER -->
+        <div id="rekonGlobalLoader" class="rk-loader-overlay" role="status" aria-live="polite" aria-label="Loading">
+            <div class="rk-loader-box">
+                <div class="rk-spinner"></div>
+                <div id="rekonLoaderText" class="rk-loader-text">Processing...</div>
+            </div>
+        </div>
+
+        <!-- GLOBAL ALERT DIALOG -->
+        <div id="rekonGlobalAlert" class="rk-loader-overlay" role="dialog" aria-modal="true">
+            <div class="rk-alert-box">
+                <div class="rk-alert-title">REKON Construction</div>
+                <div id="rekonAlertMsg" class="rk-alert-msg"></div>
+                <button type="button" id="rekonAlertOkBtn" class="rk-alert-btn">OK</button>
+            </div>
+        </div>
+
+        <div class="rk-shell">
+            <div id="rkSidebarBackdrop" class="rk-side-backdrop" onclick="toggleRekonSidebar(false);"></div>
+
+            <!-- GROUPED DB-DRIVEN SIDEBAR -->
+            <aside id="rkSidebar" class="rk-sidebar">
+                <div class="rk-brand-row">
+                    <a class="rk-brand" href="<%= ResolveUrl("~/Dashboard.aspx") %>">REKON<span>.</span></a>
+                    <button type="button" class="rk-side-close" aria-label="Close menu" onclick="toggleRekonSidebar(false);">&times;</button>
+                </div>
+
+                <a class="rk-user-card" href="<%= ResolveUrl("~/Profile.aspx") %>">
+                    <div class="rk-user-avatar">
+                        <asp:Label ID="lblUserInitials" runat="server" Text="RK" />
+                    </div>
+                    <div class="rk-user-meta">
+                        <strong><asp:Label ID="lblSideName" runat="server" /></strong>
+                        <small><asp:Label ID="lblSideRole" runat="server" /></small>
+                    </div>
+                </a>
+
+                <nav class="rk-nav-scroll" aria-label="Main navigation">
+                    <asp:Repeater ID="rptSections" runat="server" OnItemDataBound="rptSections_ItemDataBound">
+                        <ItemTemplate>
+                            <div class="rk-nav-section">
+                                <div class="rk-nav-heading"><%# Server.HtmlEncode(Convert.ToString(Eval("SectionLabel"))) %></div>
+                                <asp:Repeater ID="rptSectionItems" runat="server">
+                                    <ItemTemplate>
+                                        <a class='<%# GetNavCssClass(Eval("Url"), Eval("MatchUrls")) %>'
+                                           href='<%# SafeUrl(Eval("Url")) %>'>
+                                            <span class="rk-nav-icon"><%# GetIconSvg(Eval("IconKey")) %></span>
+                                            <span><%# Server.HtmlEncode(Convert.ToString(Eval("MenuName"))) %></span>
+                                        </a>
+                                    </ItemTemplate>
+                                </asp:Repeater>
+                            </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                </nav>
+
+                <div class="rk-side-footer">
+                    <a class="rk-nav-link" href="<%= ResolveUrl("~/Home.aspx") %>">
+                        <span class="rk-nav-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <span>Visit Website</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- MAIN COLUMN -->
+            <section class="rk-main">
+                <header class="rk-topbar">
+                    <div class="rk-top-left">
+                        <button type="button" class="rk-mobile-toggle" aria-label="Open menu" onclick="toggleRekonSidebar(true);">&#9776;</button>
+                        <div class="rk-breadcrumb">
+                            REKON Construction / <strong><asp:Label ID="lblBreadcrumbPage" runat="server" /></strong>
+                        </div>
+                    </div>
+
+                    <div class="rk-top-right">
+                        <div class="rk-search-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="rkMenuSearch" class="rk-search-input" placeholder="Filter menu..." onkeyup="filterSidebarLinks(this.value);" />
+                        </div>
+
+                        <div class="rk-notify-wrap">
+                            <button type="button" class="rk-icon-btn" aria-label="Notifications" onclick="toggleNotifyPanel(event);">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            </button>
+                            <div id="rkNotifyPanel" class="rk-notify-panel">
+                                <strong>Notifications</strong>
+                                <p>No new alerts right now. Live project and booking alerts will connect here.</p>
+                            </div>
+                        </div>
+
+                        <asp:HyperLink ID="lnkQuickAddProject" runat="server" NavigateUrl="~/Admin/AddProjects.aspx" CssClass="rk-btn-add" Visible="false">
+                            + Add New Project
+                        </asp:HyperLink>
+
+                        <span class="rk-role-pill">
+                            <span class="rk-role-dot"></span>
+                            <asp:Label ID="lblTopRole" runat="server" />
+                        </span>
+
+                        <a class="rk-logout" href="<%= ResolveUrl("~/UserLogin.aspx?logout=1") %>">Logout</a>
+                    </div>
+                </header>
+
+                <main class="rk-content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+            </section>
+        </div>
+    </form>
+
+    <script type="text/javascript">
+        function toggleRekonSidebar(open) {
+            var side = document.getElementById("rkSidebar");
+            var back = document.getElementById("rkSidebarBackdrop");
+            if (side) side.classList.toggle("is-open", open);
+            if (back) back.classList.toggle("is-open", open);
+        }
+
+        function toggleNotifyPanel(e) {
+            if (e) e.stopPropagation();
+            var panel = document.getElementById("rkNotifyPanel");
+            if (panel) panel.classList.toggle("is-open");
+        }
+
+        document.addEventListener("click", function (e) {
+            var panel = document.getElementById("rkNotifyPanel");
+            if (panel && !panel.contains(e.target)) {
+                panel.classList.remove("is-open");
+            }
+        });
+
+        function filterSidebarLinks(query) {
+            var q = (query || "").toLowerCase().trim();
+            var sections = document.querySelectorAll(".rk-nav-section");
+            sections.forEach(function (sec) {
+                var links = sec.querySelectorAll(".rk-nav-link");
+                var visible = 0;
+                links.forEach(function (a) {
+                    var match = q === "" || a.textContent.toLowerCase().indexOf(q) > -1;
+                    a.style.display = match ? "flex" : "none";
+                    if (match) visible++;
+                });
+                sec.style.display = visible > 0 ? "" : "none";
+            });
+        }
+
+        function AlertConfirmWithoutReload(message, redirectUrl) {
+            var modal = document.getElementById("rekonGlobalAlert");
+            var msgEl = document.getElementById("rekonAlertMsg");
+            var okBtn = document.getElementById("rekonAlertOkBtn");
+            if (!modal || !msgEl || !okBtn) {
+                alert(message);
+                if (redirectUrl) window.location.href = redirectUrl;
+                return;
+            }
+            msgEl.textContent = message;
+            modal.classList.add("is-active");
+            okBtn.onclick = function () {
+                modal.classList.remove("is-active");
+                if (message === "Session Expired") {
+                    window.location.href = '<%= ResolveUrl("~/UserLogin.aspx") %>';
+                } else if (redirectUrl) {
+                    window.location.href = redirectUrl;
+                }
+            };
+        }
+
+        (function () {
+            var activeCount = 0;
+            var lastClicked = null;
+
+            function getEl() { return document.getElementById("rekonGlobalLoader"); }
+
+            function showLoader(message) {
+                var el = getEl();
+                if (!el) return;
+                var txt = document.getElementById("rekonLoaderText");
+                if (txt) txt.textContent = message || "Processing...";
+                el.classList.add("is-active");
+            }
+
+            function hideLoader(force) {
+                if (force) activeCount = 0;
+                if (activeCount > 0) return;
+                var el = getEl();
+                if (el) el.classList.remove("is-active");
+            }
+
+            function isOptedOut(el) {
+                if (!el) return false;
+                var target = el.closest ? el.closest("[data-no-loader='true'], .no-loader") : null;
+                return !!target;
+            }
+
+            window.RekonLoader = {
+                show: function (msg) { activeCount++; showLoader(msg); },
+                hide: function () { activeCount = Math.max(0, activeCount - 1); hideLoader(false); },
+                forceHide: function () { hideLoader(true); }
+            };
+
+            document.addEventListener("click", function (e) { lastClicked = e.target; }, true);
+
+            if (window.jQuery) {
+                jQuery(document).ajaxSend(function (event, jqXHR, settings) {
+                    if (settings && settings.skipLoader) return;
+                    activeCount++;
+                    showLoader("Processing...");
+                });
+                jQuery(document).ajaxComplete(function (event, jqXHR, settings) {
+                    if (settings && settings.skipLoader) return;
+                    activeCount = Math.max(0, activeCount - 1);
+                    hideLoader(false);
+                });
+            }
+
+            if (window.fetch) {
+                var originalFetch = window.fetch;
+                window.fetch = function () {
+                    activeCount++;
+                    showLoader("Loading...");
+                    return originalFetch.apply(this, arguments).finally(function () {
+                        activeCount = Math.max(0, activeCount - 1);
+                        hideLoader(false);
+                    });
+                };
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                var form = document.getElementById("form1") || document.forms[0];
+                if (form) {
+                    form.addEventListener("submit", function (e) {
+                        if (e.defaultPrevented) return;
+                        if (isOptedOut(lastClicked)) return;
+                        if (typeof Page_IsValid !== "undefined" && Page_IsValid === false) return;
+                        showLoader("Please wait...");
+                    });
+                }
+
+                if (typeof window.__doPostBack === "function") {
+                    var originalDoPostBack = window.__doPostBack;
+                    window.__doPostBack = function (eventTarget, eventArgument) {
+                        if (!isOptedOut(lastClicked)) showLoader("Please wait...");
+                        return originalDoPostBack.apply(this, arguments);
+                    };
+                }
+
+                if (window.Sys && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+                    var prm = Sys.WebForms.PageRequestManager.getInstance();
+                    prm.add_beginRequest(function () { activeCount++; showLoader("Updating..."); });
+                    prm.add_endRequest(function () { activeCount = Math.max(0, activeCount - 1); hideLoader(false); });
+                }
+            });
+
+            window.addEventListener("pageshow", function () { hideLoader(true); });
+        })();
+    </script>
+</body>
+</html>
